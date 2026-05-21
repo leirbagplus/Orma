@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=calendar_today"
+    />
+
+    <title class="titulo">Orma - Aluguel de Máquinas</title>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+
+    <header>
+      <img src="src/orma-logo.png" alt="logo" class="logoImagem" />
+      <div class="logo">Orma - Aluguel de Máquinas</div>
+
+      <div class="menu">
+        <button onclick="abrirCadastro()">Cadastrar Máquina</button>
+      </div>
+    </header>
+
+    <!-- CONTAINER -->
+
+    <div class="container">
+      <div class="topo">
+        <input
+          type="text"
+          id="busca"
+          placeholder="Buscar máquina..."
+          onkeyup="buscarMaquinas()"
+        />
+
+        <button onclick="abrirCadastro()">+ Cadastrar Máquina</button>
+      </div>
+
+      <!-- CARDS -->
+
+      <div class="cards" id="cards"></div>
+    </div>
+
+    <!-- MODAL CADASTRO -->
+
+    <div class="modal" id="modalCadastro">
+      <div class="modal-content">
+        <span class="fechar" onclick="fecharCadastro()"> ✖ </span>
+
+        <h2>Cadastrar Nova Máquina</h2>
+
+        <!-- PREVIEW -->
+
+        <img id="preview" class="preview" />
+
+        <input type="text" id="nome" placeholder="Nome do proprietário" />
+
+        <input type="text" id="modelo" placeholder="Modelo da máquina" />
+
+        <input type="number" id="ano" placeholder="Ano" />
+
+        <input type="text" id="localizacao" placeholder="Localização" />
+
+        <input type="text" id="contato" placeholder="Contato" />
+
+        <input type="number" id="preco" placeholder="Preço por hora" />
+
+        <!-- INPUT IMAGEM -->
+
+        <input
+          type="file"
+          id="imagem"
+          accept="image/*"
+          onchange="mostrarPreview(event)"
+        />
+
+        <button onclick="cadastrarMaquina()">Cadastrar</button>
+      </div>
+    </div>
+
+    <!-- MODAL MINHAS MAQUINAS -->
+
+    <div class="modal" id="modalMinhas">
+      <div class="modal-content">
+        <span class="fechar" onclick="fecharMinhas()"> ✖ </span>
+
+        <h2>Minhas Máquinas</h2>
+
+        <div id="listaMinhas"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
